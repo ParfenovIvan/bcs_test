@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: bks-db
+    environment:
+      POSTGRES_DB: scripts_db
+      POSTGRES_USER: scripts_user
+      POSTGRES_PASSWORD: scripts_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scripts_user -d scripts_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: bks-backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://scripts_user:scripts_pass@db:5432/scripts_db
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
+      APP_TIMEZONE: Asia/Yekaterinburg
+      CORS_ALLOW_ORIGINS: "*"
+    ports:
+      - "18000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: bks-frontend
+    ports:
+      - "18180:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

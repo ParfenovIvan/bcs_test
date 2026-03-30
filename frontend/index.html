@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Панель управления скриптами</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Тестовое задание Docker</p>
+        <h1>Панель управления Python-скриптами</h1>
+        <p class="subtitle">
+          Интерфейс показывает скрипты с сервера, позволяет менять cron-расписание,
+          ставить задачи на паузу, запускать их вручную и просматривать логи из PostgreSQL.
+        </p>
+      </div>
+      <button id="refreshButton" class="ghost-button">Обновить</button>
+    </section>
+
+    <section id="statusBanner" class="status-banner">Загрузка списка скриптов...</section>
+    <section id="scriptsGrid" class="scripts-grid"></section>
+  </main>
+
+  <template id="scriptCardTemplate">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <p class="filename"></p>
+          <h2 class="title"></h2>
+        </div>
+        <span class="badge"></span>
+      </div>
+      <p class="description"></p>
+      <div class="meta">
+        <span class="last-run"></span>
+        <span class="exit-code"></span>
+      </div>
+      <label class="field-label">Cron-выражение</label>
+      <div class="controls">
+        <input class="cron-input" type="text" />
+        <button class="save-cron">Сохранить cron</button>
+      </div>
+      <div class="actions">
+        <button class="run-script primary-button">Запустить</button>
+        <button class="toggle-script ghost-button"></button>
+      </div>
+      <div class="logs">
+        <div class="logs-head">
+          <h3>Последние логи</h3>
+        </div>
+        <pre class="logs-output"></pre>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="logsDialog" class="logs-dialog">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <p id="dialogFilename" class="filename"></p>
+          <h2 id="dialogTitle" class="title">Логи скрипта</h2>
+        </div>
+        <button id="closeDialogButton" class="ghost-button dialog-close">Закрыть</button>
+      </div>
+      <div class="dialog-actions">
+        <button id="dialogLoad50" class="ghost-button">50 строк</button>
+        <button id="dialogLoad200" class="ghost-button">200 строк</button>
+        <button id="dialogLoad500" class="ghost-button">500 строк</button>
+      </div>
+      <pre id="dialogLogsOutput" class="logs-output dialog-logs"></pre>
+    </div>
+  </dialog>
+
+  <script src="/app-ru.js"></script>
+</body>
+</html>
